@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWIN MARKET — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>TWIN MARKET</h1>
+      <p class="tag">spot the difference</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="label">Level</span><span id="levelName">—</span></div>
+      <div class="stat"><span class="label">Remaining</span><span id="remaining">—</span></div>
+      <div class="stat"><span class="label">Time</span><span id="timer">0:00</span></div>
+      <div class="stat"><span class="label">Score</span><span id="score">0</span></div>
+      <div class="stat"><span class="label">Streak</span><span id="streak">×0</span></div>
+    </div>
+    <div class="actions">
+      <button id="hintBtn" type="button">Hint (<span id="hintsLeft">3</span>)</button>
+      <button id="soundBtn" type="button">Sound on</button>
+      <button id="restartBtn" type="button">Restart level</button>
+    </div>
+  </header>
+
+  <section id="board" aria-label="Two nearly identical market scenes">
+    <figure class="panel">
+      <canvas id="leftCanvas" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="panel">
+      <canvas id="rightCanvas" width="560" height="420"></canvas>
+      <figcaption>Twin</figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="card">
+        <h2 id="overlayTitle">Level clear</h2>
+        <p id="overlayText"></p>
+        <button id="overlayBtn" type="button">Next level</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="bar">
+    <div id="levels" role="tablist" aria-label="Levels"></div>
+    <p id="message" role="status">Click a difference on either picture. Arrow keys move the ring, Enter marks it.</p>
+  </footer>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
